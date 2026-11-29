@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pingy | Nikita Lotoshko</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" as="image" href="img/hero_beam_s.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Inter+Tight:wght@400;500&display=swap">
@@ -33,7 +34,7 @@ a:focus-visible, button:focus-visible{outline:1px solid var(--ink); outline-offs
 
 /* фон: свет точками, как на портрете. Двигается только transform (видеокарта), сверху зерно */
 .hero-bg{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; -webkit-mask-image:linear-gradient(#000 70%, transparent 100%); mask-image:linear-gradient(#000 70%, transparent 100%)}
-.rays{position:absolute; inset:0; background:url(img/hero_beam.jpg) 0 100%/100% 112% no-repeat; opacity:.46}
+.rays{position:absolute; inset:0; background:url(img/hero_beam_s.jpg) 0 100%/100% 112% no-repeat; opacity:.46}
 
 /* мелкое зерно: две неподвижные раскладки точек плавно перетекают друг в друга (как смена точек на портрете, но мягко), сильнее там, где свет */
 .hero-bg::before, .hero-bg::after{content:""; position:absolute; inset:0; z-index:1; background-size:256px 256px; will-change:opacity; animation:grainFade 4.5s ease-in-out infinite alternate; -webkit-mask-image:radial-gradient(120% 110% at 85% 0%, #000 0%, rgba(0,0,0,.35) 55%, transparent 90%); mask-image:radial-gradient(120% 110% at 85% 0%, #000 0%, rgba(0,0,0,.35) 55%, transparent 90%)}
@@ -846,6 +847,13 @@ footer{margin-top:clamp(110px, 14vw, 160px); padding:28px 0 120px; border-top:1p
 .more-l{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:34px 18px}
 .page .ct{margin-top:clamp(56px, 7vw, 90px)}
 @media (max-width:639px){ .more{margin-top:48px} .more-l{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px} .more-l .wk-t{display:block} .more-l .wk-t b{display:block; font-size:16px} .more-l .wk-t span{font-size:13px} .more-l .wk-t .wk-y{display:none} .more-l .wk .pj-vis{aspect-ratio:1 / 1; border-radius:16px} }
+
+/* v104: плавная загрузка */
+.wk .pj-vis::before{content:""; position:absolute; inset:0; background:var(--bg) center / cover no-repeat; opacity:0; transition:opacity .6s}
+.wk .pj-vis.bg::before{opacity:1}
+.js .strip img, .js .gal img, .js .more img{opacity:0; transition:opacity .5s}
+.js .strip img.ok, .js .gal img.ok, .js .more img.ok{opacity:1}
+.rays{background-color:#0a0a0a}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *, *::before, *::after{animation:none!important; transition:none!important}
@@ -896,11 +904,11 @@ footer{margin-top:clamp(110px, 14vw, 160px); padding:28px 0 120px; border-top:1p
   
 </article>
 <div class="wrap"><section class="more"><div class="sec-h rv"><b><span lang="ru">Другие работы</span><span lang="en">More work</span></b><a href="portfolio.html#works"><span lang="ru">Все работы</span><span lang="en">All work</span></a></div><div class="list more-l"><a class="proj wk rv" data-cat="apps" href="memgift.html">
-  <div class="pj-vis" style="background-image:url(img/rec/memgift_fly_poster.jpg)"><video class="full" data-live muted loop playsinline preload="none" data-poster="img/rec/memgift_fly_poster.jpg" data-src="img/rec/memgift_fly.mp4" data-src-m="img/rec/memgift_fly_m.mp4"></video></div>
+  <div class="pj-vis" data-bg="img/rec/memgift_fly_poster.jpg"><video class="full" data-live muted loop playsinline preload="none" data-poster="img/rec/memgift_fly_poster.jpg" data-src="img/rec/memgift_fly.mp4" data-src-m="img/rec/memgift_fly_m.mp4"></video></div>
   <div class="wk-t"><b>Memgift</b><span><span lang="ru">Telegram мини-апп</span><span lang="en">Telegram mini app</span></span><span class="wk-y">2024-2026</span></div>
 </a>
 <a class="proj wk rv" data-cat="apps" href="avrora.html">
-  <div class="pj-vis" style="background-image:url(img/rec/avrora_fly_poster.jpg)"><video class="full" data-live muted loop playsinline preload="none" data-poster="img/rec/avrora_fly_poster.jpg" data-src="img/rec/avrora_fly.mp4" data-src-m="img/rec/avrora_fly_m.mp4"></video></div>
+  <div class="pj-vis" data-bg="img/rec/avrora_fly_poster.jpg"><video class="full" data-live muted loop playsinline preload="none" data-poster="img/rec/avrora_fly_poster.jpg" data-src="img/rec/avrora_fly.mp4" data-src-m="img/rec/avrora_fly_m.mp4"></video></div>
   <div class="wk-t"><b>Avrora Pay</b><span><span lang="ru">Telegram мини-апп</span><span lang="en">Telegram mini app</span></span><span class="wk-y">2026</span></div>
 </a></div></section></div>
 </div>
@@ -933,7 +941,9 @@ footer{margin-top:clamp(110px, 14vw, 160px); padding:28px 0 120px; border-top:1p
   var $=function(q,c){return (c||document).querySelector(q)}, $$=function(q,c){return [].slice.call((c||document).querySelectorAll(q))};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero=$('#top');
-  if(hero) requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add('ready'); }); });
+  // первый экран показываем, когда шрифты готовы (иначе текст дергается при подмене шрифта), но ждем не дольше 1,2 с
+  if(hero){ var shown0=false, show0=function(){ if(shown0) return; shown0=true; requestAnimationFrame(function(){ hero.classList.add('ready'); }); };
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(show0); setTimeout(show0, 1200); }
 
   // портрет точками
   (function(){
@@ -1020,6 +1030,11 @@ footer{margin-top:clamp(110px, 14vw, 160px); padding:28px 0 120px; border-top:1p
   })();
 
   // живые обложки: файл подгружается заранее (на телефоне уменьшенный), играет только то видео, которое видно больше чем наполовину
+  // картинки проявляются, когда загрузились, а не выскакивают
+  $$('.strip img, .gal img, .more img').forEach(function(i){ if(i.complete && i.naturalWidth) i.classList.add('ok'); else { i.addEventListener('load',function(){ i.classList.add('ok'); }); i.addEventListener('error',function(){ i.classList.add('ok'); }); } });
+  // обложки: картинка грузится, когда карточка рядом с экраном, и плавно проявляется
+  if('IntersectionObserver' in window) $$('.pj-vis[data-bg]').forEach(function(el){ new IntersectionObserver(function(es,o){ if(!es[0].isIntersecting) return; o.disconnect(); var im=new Image(); im.onload=function(){ el.style.setProperty('--bg','url('+el.dataset.bg+')'); el.classList.add('bg'); }; im.src=el.dataset.bg; },{rootMargin:'900px 0px'}).observe(el); });
+  else $$('.pj-vis[data-bg]').forEach(function(el){ el.style.setProperty('--bg','url('+el.dataset.bg+')'); el.classList.add('bg'); });
   var small=matchMedia('(max-width:639px)').matches;
   $$('video[data-live]').forEach(function(v){
     if(!('IntersectionObserver' in window)) return;
